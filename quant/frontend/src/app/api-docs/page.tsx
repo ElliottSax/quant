@@ -5,7 +5,7 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Free Congressional Trading Data API | QuantEngines',
-  description: 'Free REST API for congressional stock trades, politician portfolios, and real-time market data. No API key required. Python, JavaScript, and cURL examples included.',
+  description: 'Free REST API for congressional stock trades, politician portfolios, and delayed market data. No API key required. Python, JavaScript, and cURL examples included.',
   keywords: [
     'congressional trading API',
     'free stock API',
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Free Congressional Trading Data API | QuantEngines',
-    description: 'Free REST API for congressional stock trades, politician portfolios, and real-time market data. No API key required.',
+    description: 'Free REST API for congressional stock trades, politician portfolios, and delayed market data. No API key required.',
     url: 'https://quantengines.com/api-docs',
     type: 'website',
     images: [
@@ -148,7 +148,7 @@ export default function ApiDocsPage() {
             '@type': 'TechArticle',
             headline: 'Free Congressional Trading Data API Documentation',
             description:
-              'Complete API reference for accessing congressional stock trading data, politician portfolios, and real-time market quotes. Free, no authentication required.',
+              'Complete API reference for accessing congressional stock trading data, politician portfolios, and delayed market quotes. Free, no authentication required.',
             url: `${BASE_URL}/api-docs`,
             author: {
               '@type': 'Organization',
@@ -202,7 +202,6 @@ export default function ApiDocsPage() {
             </div>
             <div>
               <h3 className="text-[10px] font-semibold uppercase tracking-wider text-[hsl(45,96%,58%)] mb-2">More</h3>
-              <SidebarLink href="#premium">Premium Access</SidebarLink>
               <SidebarLink href="#support">Support</SidebarLink>
             </div>
           </div>
@@ -228,7 +227,7 @@ export default function ApiDocsPage() {
                 <span className="text-[hsl(45,96%,58%)]">Trading Data API</span>
               </h1>
               <p className="text-[hsl(215,20%,65%)] text-base md:text-lg max-w-2xl mb-6 leading-relaxed">
-                Access real-time congressional stock trades, politician portfolios, and market data
+                Access congressional stock trades, politician portfolios, and market data
                 through our free REST API. Built for developers, researchers, and journalists.
               </p>
               <div className="flex flex-wrap gap-3">
@@ -306,17 +305,6 @@ export default function ApiDocsPage() {
                   <strong className="text-green-400">No API key required</strong> for public endpoints.
                   Simply make HTTP requests to any endpoint listed below.
                 </p>
-                <p>
-                  Premium endpoints (webhooks, alerts, bulk export) require a Bearer token obtained
-                  after signing up for a paid plan.
-                </p>
-                <CodeBlock
-                  language="bash"
-                  label="Premium authentication (optional)"
-                  code={`# Only needed for premium endpoints
-curl -H "Authorization: Bearer YOUR_API_KEY" \\
-  ${BASE_URL}/api/v1/premium/alerts`}
-                />
               </div>
             </div>
           </section>
@@ -346,18 +334,6 @@ curl -H "Authorization: Bearer YOUR_API_KEY" \\
                         <td className="px-4 py-3 font-mono text-xs">20 req/min</td>
                         <td className="px-4 py-3 text-xs">All public endpoints, JSON responses</td>
                         <td className="px-4 py-3 font-semibold text-green-400">$0</td>
-                      </tr>
-                      <tr className="border-t border-[hsl(215,40%,14%)]">
-                        <td className="px-4 py-3">
-                          <span className="font-semibold text-[hsl(45,96%,58%)]">Premium</span>
-                        </td>
-                        <td className="px-4 py-3 font-mono text-xs">200 req/min</td>
-                        <td className="px-4 py-3 text-xs">Webhooks, alerts, bulk CSV export, historical archive</td>
-                        <td className="px-4 py-3">
-                          <Link href="/pricing" className="text-[hsl(45,96%,58%)] hover:underline">
-                            See pricing
-                          </Link>
-                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -470,7 +446,7 @@ curl -H "Authorization: Bearer YOUR_API_KEY" \\
           <EndpointCard
             method="GET"
             path="/api/v1/market-data/public/quote/{symbol}"
-            description="Get a real-time stock quote for any US-listed equity. Returns the latest price, volume, change, and basic company info."
+            description="Get a delayed stock quote for any US-listed equity. Returns the latest price, volume, change, and basic company info."
             parameters={[
               { name: 'symbol', type: 'string', required: true, description: 'Stock ticker symbol, e.g. "AAPL", "NVDA"' },
             ]}
@@ -613,7 +589,7 @@ curl -s "${BASE_URL}/api/v1/trades/recent/list?limit=5" | jq .
 # Filter politicians by chamber
 curl -s "${BASE_URL}/api/v1/politicians/?chamber=senate&limit=10" | jq .
 
-# Real-time quote
+# Delayed quote
 curl -s "${BASE_URL}/api/v1/market-data/public/quote/AAPL" | jq .
 
 # Historical price data
@@ -661,52 +637,6 @@ curl -s "${BASE_URL}/api/v1/market-data/public/historical/TSLA?period=1y&interva
                     </tbody>
                   </table>
                 </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Premium CTA */}
-          <section id="premium" className="scroll-mt-20">
-            <div className="terminal-panel border-[hsl(45,96%,58%)]/30">
-              <div className="terminal-panel-header bg-gradient-to-r from-[hsl(45,96%,20%)] to-transparent">
-                <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[hsl(45,96%,58%)] animate-pulse"></span>
-                  <span className="text-[hsl(45,96%,58%)]">PREMIUM API ACCESS</span>
-                </div>
-              </div>
-              <div className="p-6 bg-[hsl(220,60%,4%)]">
-                <h3 className="text-xl font-bold text-white mb-3">Need more from the API?</h3>
-                <p className="text-sm text-[hsl(215,20%,65%)] mb-5 max-w-2xl">
-                  Upgrade to Premium for higher rate limits, webhook notifications when politicians file new trades,
-                  real-time alerts, bulk CSV exports, and full historical archive access.
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                  <div className="p-3 rounded-lg bg-[hsl(215,50%,8%)] border border-[hsl(215,40%,16%)]">
-                    <div className="text-lg font-bold text-[hsl(45,96%,58%)] font-mono">200/min</div>
-                    <div className="text-xs text-[hsl(215,20%,55%)]">API Rate Limit</div>
-                  </div>
-                  <div className="p-3 rounded-lg bg-[hsl(215,50%,8%)] border border-[hsl(215,40%,16%)]">
-                    <div className="text-lg font-bold text-[hsl(45,96%,58%)] font-mono">Webhooks</div>
-                    <div className="text-xs text-[hsl(215,20%,55%)]">Real-time Notifications</div>
-                  </div>
-                  <div className="p-3 rounded-lg bg-[hsl(215,50%,8%)] border border-[hsl(215,40%,16%)]">
-                    <div className="text-lg font-bold text-[hsl(45,96%,58%)] font-mono">CSV</div>
-                    <div className="text-xs text-[hsl(215,20%,55%)]">Bulk Data Export</div>
-                  </div>
-                  <div className="p-3 rounded-lg bg-[hsl(215,50%,8%)] border border-[hsl(215,40%,16%)]">
-                    <div className="text-lg font-bold text-[hsl(45,96%,58%)] font-mono">Alerts</div>
-                    <div className="text-xs text-[hsl(215,20%,55%)]">Trade Notifications</div>
-                  </div>
-                </div>
-                <Link
-                  href="/pricing"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-[hsl(45,96%,58%)] to-[hsl(38,92%,45%)] text-[hsl(220,60%,8%)] font-bold text-sm hover:shadow-lg hover:shadow-[hsl(45,96%,58%)]/20 transition-all"
-                >
-                  View Premium Plans
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                  </svg>
-                </Link>
               </div>
             </div>
           </section>

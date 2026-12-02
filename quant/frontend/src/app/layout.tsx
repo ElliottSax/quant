@@ -38,7 +38,7 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
 
 export const metadata: Metadata = {
   title: 'QuantEngines - Congressional Trading Analytics & Free Trading Tools',
-  description: 'Track and analyze congressional stock trades with ML-powered predictions, pattern detection, and backtesting tools. Free, no signup required. Academic-backed strategies validated against 14 years of historical data.',
+  description: 'Track and analyze congressional stock trades with charts, statistical analysis, and backtesting tools. Free, no signup required. Academic-backed strategies validated against 14 years of historical data.',
   // Keywords list only shipped tools. "trading signals" and "portfolio tracker"
   // were removed: /signals and /portfolio are in-development pages carrying
   // robots.index = false, so advertising them here claims a feature that is off.
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     url: 'https://quantengines.com',
     siteName: 'QuantEngines',
     title: 'QuantEngines - Congressional Trading Analytics & Free Trading Tools',
-    description: 'Track and analyze congressional stock trades with ML-powered predictions, pattern detection, and backtesting tools. Free, no signup required.',
+    description: 'Track and analyze congressional stock trades with charts, statistical analysis, and backtesting tools. Free, no signup required.',
     images: [
       {
         url: 'https://quantengines.com/api/og?title=QuantEngines',
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'QuantEngines - Congressional Trading Analytics & Free Trading Tools',
-    description: 'Track and analyze congressional stock trades with ML-powered predictions, pattern detection, and backtesting tools. Free, no signup required.',
+    description: 'Track and analyze congressional stock trades with charts, statistical analysis, and backtesting tools. Free, no signup required.',
     images: ['https://quantengines.com/api/og?title=QuantEngines'],
   },
   robots: {
@@ -295,8 +295,8 @@ export default function RootLayout({
                   </Link>
                 </div>
                 <div className="flex items-center gap-4 text-[hsl(210,20%,55%)]">
-                  <span>100% Free</span>
-                  <span className="text-[hsl(45,96%,58%)]">No Signup Required</span>
+                  <span>Core Tools Free</span>
+                  <span className="text-[hsl(45,96%,58%)]">No Signup Needed</span>
                 </div>
               </div>
             </div>

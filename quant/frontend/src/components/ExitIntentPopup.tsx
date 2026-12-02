@@ -11,9 +11,9 @@ function getPageContent() {
       headline: 'Get Congressional Trade Alerts',
       subtitle: 'Be the first to know when Congress members buy or sell stocks. Free email alerts with full trade details.',
       benefits: [
-        'Real-time alerts when politicians file trades',
-        'Performance tracking vs. S&P 500',
-        'Unusual activity flags & pattern detection',
+        'Email digests of newly disclosed congressional trades',
+        'Filings can lag trades by up to 45 days',
+        'Free weekly digest',
       ],
       buttonText: 'Get Free Trade Alerts',
       successMessage: 'your congressional trade alerts',
@@ -23,11 +23,10 @@ function getPageContent() {
   if (path.startsWith('/backtesting') || path.startsWith('/strategies')) {
     return {
       headline: 'Save Your Backtest Results',
-      subtitle: 'Get your backtest results emailed to you, plus weekly strategy updates and new template alerts.',
+      subtitle: 'Get occasional updates when new tools and strategy templates are added.',
       benefits: [
-        'Backtest results summary emailed to you',
-        'New strategy template notifications',
-        'Weekly performance updates on popular strategies',
+        'New tool and strategy announcements',
+        'No spam, unsubscribe anytime',
       ],
       buttonText: 'Save & Get Updates',
       successMessage: 'your backtest results and strategy updates',
@@ -39,9 +38,9 @@ function getPageContent() {
       headline: 'Weekly Quant Trading Insights',
       subtitle: 'Get data-driven trading analysis, strategy breakdowns, and market signals delivered every week.',
       benefits: [
-        'Quantitative market analysis every Monday',
-        'Strategy deep-dives with real backtest data',
-        'Anomaly detection alerts & trade ideas',
+        'Occasional quantitative write-ups',
+        'New tool announcements',
+        'No spam, unsubscribe anytime',
       ],
       buttonText: 'Get Weekly Insights',
       successMessage: 'your weekly quant insights',

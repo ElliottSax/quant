@@ -24,9 +24,10 @@ export default function AboutPage() {
             <h2 className="text-2xl font-bold text-white mb-3">What we do</h2>
             <p>
               QuantEngines publishes analytics tools for people who want to test an
-              idea before risking money on it. There are no accounts and nothing to
-              sign in to, and everything on the site is currently free — no tiers, no
-              paywall, and no payment is taken anywhere on the site.
+              idea before risking money on it. The core tools need no account and are
+              free: the backtester, strategy library, calculators and the congressional
+              trades browser. The only paid product is the optional Congress Trading
+              Alerts email plan.
             </p>
           </section>
 

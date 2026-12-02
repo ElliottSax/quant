@@ -141,8 +141,8 @@ export default function PricingPage() {
                 Sustainable Revenue
               </h3>
               <p className="text-gray-400">
-                We earn from optional broker affiliate partnerships. We recommend tools we believe in. Your success
-                benefits us too.
+                As of August 2026 we carry no affiliate links and earn no commissions. The site is funded by us and by
+                optional support; see our affiliate disclosure for the rules if that ever changes.
               </p>
             </div>
 
@@ -163,7 +163,7 @@ export default function PricingPage() {
       {/* Social Proof */}
       <div className="container mx-auto px-4 py-16 border-t border-slate-800">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-white mb-12">What Traders Are Using</h2>
+          <h2 className="text-3xl font-bold text-white mb-12">What Is Included</h2>
 
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-slate-800/30 rounded-xl p-6 border border-slate-700">
@@ -171,8 +171,8 @@ export default function PricingPage() {
               <div className="text-gray-400">Professional Strategies</div>
             </div>
             <div className="bg-slate-800/30 rounded-xl p-6 border border-slate-700">
-              <div className="text-4xl font-bold text-white mb-2">10K+</div>
-              <div className="text-gray-400">Market Data Points</div>
+              <div className="text-4xl font-bold text-white mb-2">EOD</div>
+              <div className="text-gray-400">End-of-day Price Data</div>
             </div>
             <div className="bg-slate-800/30 rounded-xl p-6 border border-slate-700">
               <div className="text-4xl font-bold text-white mb-2">∞</div>
@@ -209,8 +209,9 @@ export default function PricingPage() {
             <div className="bg-slate-800/30 rounded-xl p-6 border border-slate-700">
               <h3 className="text-lg font-semibold text-white mb-2">How do you make money?</h3>
               <p className="text-gray-400">
-                We earn affiliate commissions when you open a trading account through our platform. You never pay extra
-                - your broker just gives us a commission.
+                Today the core tools cost nothing to run for you, and we earn no affiliate commissions. The optional
+                Congress Trading Alerts plan is the one paid product. If you find the tools useful, optional support
+                helps keep them free.
               </p>
             </div>
 

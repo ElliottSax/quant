@@ -150,18 +150,6 @@ export default function PoliticianProfilePage({ params }: { params: Promise<{ id
           value={formatCurrency(politician.total_value || 0)}
           icon="💰"
         />
-        <StatCard
-          label="Win Rate"
-          value={formatPercent(politician.win_rate || 0)}
-          icon="🎯"
-          positive={politician.win_rate > 50}
-        />
-        <StatCard
-          label="Avg Return"
-          value={formatPercent(politician.avg_return || 0)}
-          icon="📈"
-          positive={politician.avg_return > 0}
-        />
       </div>
 
       {/* Trading Activity */}

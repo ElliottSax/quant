@@ -304,10 +304,8 @@ export default function StrategiesPage() {
   // Current user tier (placeholder - should come from auth)
   const userTier: 'free' | 'premium' | 'enterprise' = 'free'
 
-  const canAccessStrategy = (strategyTier: string) => {
-    const tierHierarchy = { free: 0, premium: 1, enterprise: 2 }
-    return tierHierarchy[userTier as keyof typeof tierHierarchy] >= tierHierarchy[strategyTier as keyof typeof tierHierarchy]
-  }
+  // Every strategy is free to view and run: no paid tiers are sold, so nothing is locked.
+  const canAccessStrategy = (_strategyTier: string) => true
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 py-12">
@@ -335,36 +333,6 @@ export default function StrategiesPage() {
               }`}
             >
               All Strategies
-            </button>
-            <button
-              onClick={() => setFilterTier('free')}
-              className={`px-4 py-2 rounded-lg font-medium transition-all ${
-                filterTier === 'free'
-                  ? 'bg-green-600 text-white'
-                  : 'bg-slate-800 text-gray-400 hover:text-white'
-              }`}
-            >
-              Free
-            </button>
-            <button
-              onClick={() => setFilterTier('premium')}
-              className={`px-4 py-2 rounded-lg font-medium transition-all ${
-                filterTier === 'premium'
-                  ? 'bg-purple-600 text-white'
-                  : 'bg-slate-800 text-gray-400 hover:text-white'
-              }`}
-            >
-              Premium
-            </button>
-            <button
-              onClick={() => setFilterTier('enterprise')}
-              className={`px-4 py-2 rounded-lg font-medium transition-all ${
-                filterTier === 'enterprise'
-                  ? 'bg-pink-600 text-white'
-                  : 'bg-slate-800 text-gray-400 hover:text-white'
-              }`}
-            >
-              Enterprise
             </button>
           </div>
         </div>
@@ -403,17 +371,6 @@ export default function StrategiesPage() {
 
                 {/* Tier Badge */}
                 <div className="flex items-center justify-between mb-4">
-                  <div
-                    className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                      strategy.tier === 'free'
-                        ? 'bg-green-500/20 text-green-400'
-                        : strategy.tier === 'premium'
-                        ? 'bg-purple-500/20 text-purple-400'
-                        : 'bg-pink-500/20 text-pink-400'
-                    }`}
-                  >
-                    {strategy.tier.toUpperCase()}
-                  </div>
                   <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${strategy.color} flex items-center justify-center`}>
                     <Icon className="w-6 h-6 text-white" />
                   </div>

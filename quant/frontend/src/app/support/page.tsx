@@ -102,8 +102,7 @@ export default function SupportPage() {
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-2xl font-bold text-white mb-4">Not Ready to Contribute? That&apos;s Fine.</h2>
           <p className="text-gray-400 mb-8">
-            Using a broker link from our recommendations, or just sharing a tool you found useful with another
-            trader, helps just as much and costs you nothing.
+            Sharing a tool you found useful with another trader helps just as much and costs you nothing.
           </p>
           <a
             href="/pricing"

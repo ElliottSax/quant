@@ -627,13 +627,6 @@ export default async function StrategyDetailPage({ params }: PageProps) {
         {/* Header */}
         <div className="mb-12">
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
-              strategy.tier === 'free' ? 'bg-green-500/20 text-green-400' :
-              strategy.tier === 'premium' ? 'bg-purple-500/20 text-purple-400' :
-              'bg-pink-500/20 text-pink-400'
-            }`}>
-              {strategy.tier.toUpperCase()}
-            </span>
             <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-400">
               {strategy.category}
             </span>
@@ -777,21 +770,10 @@ export default async function StrategyDetailPage({ params }: PageProps) {
                 <Link key={relSlug} href={`/strategies/${relSlug}`}>
                   <div className="rounded-lg border border-slate-700 p-4 hover:border-blue-500/30 transition-all hover:scale-105">
                     <div className="flex items-center gap-2 mb-2">
-                      <span className={`px-2 py-0.5 rounded text-xs font-semibold ${
-                        rel.tier === 'free' ? 'bg-green-500/20 text-green-400' :
-                        rel.tier === 'premium' ? 'bg-purple-500/20 text-purple-400' :
-                        'bg-pink-500/20 text-pink-400'
-                      }`}>
-                        {rel.tier.toUpperCase()}
-                      </span>
                       <span className="text-xs text-gray-500">{rel.category}</span>
                     </div>
                     <h3 className="text-white font-semibold mb-1">{rel.name}</h3>
                     <p className="text-gray-400 text-sm">{rel.shortDescription}</p>
-                    <div className="flex gap-4 mt-3 text-xs">
-                      <span className="text-green-400">{rel.backtestResults.annualizedReturn}% annual</span>
-                      <span className="text-purple-400">Sharpe {rel.backtestResults.sharpeRatio}</span>
-                    </div>
                   </div>
                 </Link>
               );

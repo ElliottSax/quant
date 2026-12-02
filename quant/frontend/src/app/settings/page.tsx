@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { CreditCard, Share2, Bell, Lock, Palette, HelpCircle, LogOut } from 'lucide-react'
+import { CreditCard, Share2, LogOut } from 'lucide-react'
 
 export default function SettingsPage() {
   const handleLogout = () => {
@@ -19,38 +19,10 @@ export default function SettingsPage() {
     },
     {
       title: 'Referral Program',
-      description: 'Share your code and earn credits',
+      description: 'Not live yet',
       icon: Share2,
       href: '/settings/referral',
       color: 'from-green-500 to-emerald-500',
-    },
-    {
-      title: 'Notifications',
-      description: 'Manage email alerts and notifications',
-      icon: Bell,
-      href: '/settings/notifications',
-      color: 'from-purple-500 to-pink-500',
-    },
-    {
-      title: 'Security',
-      description: 'Two-factor auth and password management',
-      icon: Lock,
-      href: '/settings/security',
-      color: 'from-red-500 to-orange-500',
-    },
-    {
-      title: 'Appearance',
-      description: 'Dark mode, themes, and display options',
-      icon: Palette,
-      href: '/settings/appearance',
-      color: 'from-indigo-500 to-purple-500',
-    },
-    {
-      title: 'Help & Support',
-      description: 'FAQs, contact support, and documentation',
-      icon: HelpCircle,
-      href: '/settings/help',
-      color: 'from-yellow-500 to-orange-500',
     },
   ]
 
