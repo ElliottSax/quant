@@ -45,7 +45,7 @@ const TOOLS: Record<string, Tool> = {
   congress: {
     href: '/congress-stock-trades',
     title: 'Congressional Trade Filings',
-    blurb: 'Live filings, straight from the disclosure data.',
+    blurb: 'Filings straight from the disclosure data, which can lag trades by weeks.',
   },
   vendors: {
     href: '/data-vendors',
