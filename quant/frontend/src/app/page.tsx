@@ -40,14 +40,20 @@ export default function Home() {
             <span className="text-white">Research Terminal</span>
           </h1>
           <p className="text-[hsl(215,20%,60%)] text-sm md:text-base mb-4 max-w-2xl">
-            Congressional trade filings, strategy backtesting and technical charts, built on
-            data we can point at. Where a tool is still being rebuilt, this site says so
+            A seasonality scanner that checks each monthly pattern against chance, plus congressional
+            trade filings and strategy backtesting, built on data we can point at. Where a tool is still being rebuilt, this site says so
             rather than fill the space with numbers it cannot source.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
-              href="/congress-stock-trades"
+              href="/scanner"
               className="px-5 py-3 rounded-lg bg-[hsl(210,100%,56%)] text-white hover:bg-[hsl(210,100%,64%)] transition-colors text-sm font-semibold"
+            >
+              Open the seasonality scanner
+            </Link>
+            <Link
+              href="/congress-stock-trades"
+              className="px-5 py-3 rounded-lg bg-[hsl(215,50%,12%)] text-[hsl(210,20%,80%)] hover:text-white hover:bg-[hsl(215,50%,16%)] transition-colors text-sm font-semibold"
             >
               Congressional trade filings
             </Link>
@@ -112,6 +118,7 @@ export default function Home() {
 
       {/* Quick Access */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        <ToolCard title="Scanner" description="Seasonality screener" href="/scanner" icon="🔍" color="yellow" />
         <ToolCard title="Politicians" description="Congressional traders" href="/politicians" icon="🏛️" color="blue" />
         <ToolCard title="Trade Filings" description="Filed STOCK Act trades" href="/congress-stock-trades" icon="📄" color="blue" />
         <ToolCard title="Charts" description="Technical analysis" href="/charts" icon="📊" color="green" />
