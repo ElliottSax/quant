@@ -29,10 +29,16 @@ export const metadata: Metadata = {
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'Product',
+  // A web app, like the other tools here, not a Product: Google reads a Product with prices
+  // as a merchant listing and flags missing image, shipping and return-policy fields, none
+  // of which fit an email subscription.
+  '@type': 'WebApplication',
   name: 'QuantEngines Congress Trading Alerts',
   description: 'Email digest alerts for new U.S. Congress STOCK Act stock trade disclosures, filterable by ticker, member, and chamber.',
-  brand: { '@type': 'Organization', name: 'QuantEngines' },
+  url,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  publisher: { '@type': 'Organization', name: 'QuantEngines' },
   offers: [
     { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD' },
     { '@type': 'Offer', name: 'Pro Monthly', price: String(PRO_PRICE_MONTHLY_USD), priceCurrency: 'USD' },
